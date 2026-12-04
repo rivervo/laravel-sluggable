@@ -15,7 +15,7 @@
 - [Finding models by slug](#finding-models-by-slug)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -195,7 +195,7 @@ The tests port the PHP package's `BaseTests`, `UniqueTests`, `OnUpdateTests`, `S
 - A `reserved` slug's suffix never treats the reserved list's index as the model's key (a PHP quirk).
 - `strip_tags` in the slug engine removes `<...>` tags only; PHP's `strip_tags` handles more edge cases.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - The `slugging` and `slugged` events (the first one can cancel slugging).
 - The `saved` event (`sluggableEvent()` returning `SAVED`), needed when the primary key is part of the source. With the default `saving` behaviour the key isn't known on create, as in PHP.

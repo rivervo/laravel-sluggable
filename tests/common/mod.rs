@@ -4,6 +4,8 @@ use laravel::model::model;
 use laravel::prelude::*;
 use laravel_sluggable::{Slug, SlugOptions, SlugSubject, Sluggable, SluggableScopeHelpers, Slugify, SlugifyOptions};
 
+laravel::db::migrations!(fn migrations = "tests/database/migrations");
+
 pub fn create() -> Application {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -11,7 +13,7 @@ pub fn create() -> Application {
         .with_providers(|providers| {
             providers.add(laravel_sluggable::SluggableServiceProvider);
         })
-        .with_migrations(laravel::db::migrations!("tests/database/migrations"))
+        .with_migrations(migrations())
         .refresh_database()
         .create()
 }
